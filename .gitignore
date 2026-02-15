@@ -22,3 +22,23 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+
+# Node / frontend artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Gradle build artifacts
+.gradle/
+build/
+backend/podoal/.gradle/
+backend/podoal/build/
