@@ -33,7 +33,7 @@ npm run dev
 
 ```bash
 cd backend/podoal
-./gradlew bootRun
+./gradlew bootRun --args='--spring.profiles.active=local'
 ```
 
 - 기본 주소: `http://localhost:8080`
@@ -46,3 +46,12 @@ cd backend/podoal
 ```
 
 - 테스트는 H2 인메모리 DB 기반 `test` 프로필로 실행됩니다.
+
+## API 명세 초안
+
+- OpenAPI: `docs/api/openapi.yaml`
+- MVP 범위: 공연 목록 조회, 좌석 조회, 임시 선점 생성, 선점 확정, 선점 취소
+
+## 설계 문서
+
+- 좌석 선점 동시성 정책: `docs/backend/seat-hold-concurrency-policy.md`

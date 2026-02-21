@@ -42,3 +42,9 @@ frontend/dist/
 build/
 backend/podoal/.gradle/
 backend/podoal/build/
+
+# Environment / local-only config
+.env
+.env.*
+!.env.example
+backend/podoal/src/main/resources/application-local.properties
