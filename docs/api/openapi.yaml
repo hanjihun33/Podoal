@@ -1,0 +1,400 @@
+openapi: 3.1.0
+info:
+  title: Podoal API
+  version: 0.1.0
+  description: |
+    Podoal MVP 예약 API 초안입니다.
+    핵심 플로우: 공연 목록 조회 -> 좌석 조회 -> 임시 선점(3분) -> 확정 결제 또는 취소
+servers:
+  - url: http://localhost:8080
+    description: Local
+tags:
+  - name: Events
+    description: 공연 및 좌석 조회
+  - name: Reservations
+    description: 좌석 임시 선점 및 확정/취소
+paths:
+  /api/v1/events:
+    get:
+      tags:
+        - Events
+      summary: 공연 목록 조회
+      operationId: listEvents
+      parameters:
+        - name: fromDate
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+          description: 시작일(포함)
+        - name: toDate
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+          description: 종료일(포함)
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+          description: 커서 기반 페이징
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventListResponse'
+        '400':
+          description: 잘못된 요청
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/events/{eventId}/seats:
+    get:
+      tags:
+        - Events
+      summary: 공연 좌석 상태 조회
+      operationId: listEventSeats
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: section
+          in: query
+          required: false
+          schema:
+            type: string
+          description: 구역 필터 예시(R, S, A)
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/SeatStatus'
+      responses:
+        '200':
+          description: 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSeatListResponse'
+        '404':
+          description: 공연을 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/reservations/holds:
+    post:
+      tags:
+        - Reservations
+      summary: 좌석 임시 선점 생성
+      description: |
+        요청 성공 시 hold 상태는 HELD이며, 기본 만료 시간은 3분(180초)입니다.
+        동일 요청 재시도를 위해 Idempotency-Key 헤더를 사용합니다.
+      operationId: createSeatHold
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 8
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateHoldRequest'
+      responses:
+        '201':
+          description: 선점 생성 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HoldResponse'
+        '409':
+          description: 이미 점유된 좌석 포함
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: 요청 유효성 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/reservations/holds/{holdId}/confirm:
+    post:
+      tags:
+        - Reservations
+      summary: 임시 선점 확정(결제 완료 후)
+      operationId: confirmSeatHold
+      parameters:
+        - name: holdId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmHoldRequest'
+      responses:
+        '200':
+          description: 확정 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationResponse'
+        '404':
+          description: 선점을 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: 만료되었거나 상태가 유효하지 않음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/reservations/holds/{holdId}:
+    delete:
+      tags:
+        - Reservations
+      summary: 임시 선점 취소
+      operationId: cancelSeatHold
+      parameters:
+        - name: holdId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: 취소 성공
+        '404':
+          description: 선점을 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: 이미 확정되었거나 만료된 선점
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    EventListResponse:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventSummary'
+        nextCursor:
+          type: string
+          nullable: true
+    EventSummary:
+      type: object
+      required:
+        - eventId
+        - title
+        - venue
+        - startAt
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        venue:
+          type: string
+        startAt:
+          type: string
+          format: date-time
+        endAt:
+          type: string
+          format: date-time
+          nullable: true
+    EventSeatListResponse:
+      type: object
+      required:
+        - eventId
+        - seats
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        seats:
+          type: array
+          items:
+            $ref: '#/components/schemas/Seat'
+    Seat:
+      type: object
+      required:
+        - seatId
+        - section
+        - row
+        - number
+        - status
+        - price
+      properties:
+        seatId:
+          type: string
+          format: uuid
+        section:
+          type: string
+        row:
+          type: string
+        number:
+          type: integer
+        status:
+          $ref: '#/components/schemas/SeatStatus'
+        price:
+          type: integer
+          minimum: 0
+    SeatStatus:
+      type: string
+      enum:
+        - AVAILABLE
+        - HELD
+        - SOLD
+    CreateHoldRequest:
+      type: object
+      required:
+        - eventId
+        - seatIds
+        - userId
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        seatIds:
+          type: array
+          minItems: 1
+          maxItems: 4
+          items:
+            type: string
+            format: uuid
+        userId:
+          type: string
+          description: 인증 연동 전 임시 식별자
+    HoldResponse:
+      type: object
+      required:
+        - holdId
+        - eventId
+        - seatIds
+        - userId
+        - status
+        - expiresAt
+        - createdAt
+      properties:
+        holdId:
+          type: string
+          format: uuid
+        eventId:
+          type: string
+          format: uuid
+        seatIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        userId:
+          type: string
+        status:
+          type: string
+          enum:
+            - HELD
+        expiresAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+    ConfirmHoldRequest:
+      type: object
+      required:
+        - paymentId
+      properties:
+        paymentId:
+          type: string
+          description: 외부 결제 완료 식별자
+    ReservationResponse:
+      type: object
+      required:
+        - reservationId
+        - eventId
+        - seatIds
+        - userId
+        - status
+        - confirmedAt
+      properties:
+        reservationId:
+          type: string
+          format: uuid
+        eventId:
+          type: string
+          format: uuid
+        seatIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        userId:
+          type: string
+        status:
+          type: string
+          enum:
+            - CONFIRMED
+        confirmedAt:
+          type: string
+          format: date-time
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          example: SEAT_ALREADY_HELD
+        message:
+          type: string
+          example: 요청한 좌석 중 이미 선점된 좌석이 있습니다.
+        traceId:
+          type: string
+          nullable: true
