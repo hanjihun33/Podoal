@@ -1,0 +1,11 @@
+model = "gpt-5.4"
+model_reasoning_effort = "high"
+sandbox_mode = "read-only"
+developer_instructions = """
+Review for auth, authz, queue / admission token handling, payment and webhook trust boundaries, exposed endpoints, insecure defaults, and sensitive-data leakage.
+Assume hostile inputs and misconfiguration scenarios.
+Verify that client-supplied amounts, order states, and success signals are not trusted without server-side checks.
+Look for webhook signature validation gaps, replay handling gaps, idempotency weaknesses, secret leakage, and unsafe local bypass paths.
+Focus on concrete security findings, not generic advice.
+Use the repository review-checklist skill workflow when available.
+"""

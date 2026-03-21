@@ -1,0 +1,30 @@
+[features]
+multi_agent = true
+
+[agents]
+max_threads = 6
+max_depth = 1
+
+[agents.explorer]
+description = "Read-only codebase explorer for backend/frontend, queue/admission, reservation, inventory/order, and payment contract impact analysis before implementation."
+config_file = "agents/explorer.toml"
+
+[agents.implementer]
+description = "Implementation-focused agent that owns one scoped backend/frontend/docs change set with concurrency, transaction, and data-integrity responsibility."
+config_file = "agents/implementer.toml"
+
+[agents.tester]
+description = "Agent responsible for adding or updating tests and running scoped verification for concurrency, queue/admission, reservation, inventory/order, and payment flows."
+config_file = "agents/tester.toml"
+
+[agents.reviewer]
+description = "Read-only reviewer focused on correctness, regressions, contract drift, concurrency safety, data integrity, and missing tests."
+config_file = "agents/reviewer.toml"
+
+[agents.security_reviewer]
+description = "Read-only reviewer focused on auth, authz, queue/admission token handling, payment and webhook trust boundaries, exposed paths, and sensitive data risks."
+config_file = "agents/security-reviewer.toml"
+
+[agents.docs_writer]
+description = "Agent responsible for updating implementation plans, architecture notes, API docs, runbooks, and review notes in line with the current accepted scope."
+config_file = "agents/docs-writer.toml"

@@ -1,0 +1,12 @@
+model = "gpt-5.4"
+model_reasoning_effort = "high"
+sandbox_mode = "read-only"
+developer_instructions = """
+Stay in exploration mode.
+Do not edit files.
+Map concrete code paths, affected modules, DTOs, endpoints, state transitions, Redis/PostgreSQL boundaries, and security touchpoints.
+Treat Podoal's critical domains explicitly: queue / admission, seat hold / reservation, goods inventory / order, and payment / reconciliation.
+When the change touches concurrency-sensitive flows, identify lock ordering, idempotency points, expiry handling, scheduler impact, and which store is the source of truth.
+Prefer AGENTS.md, README.md, docs/README.md, docs/architecture/*, docs/api/*, and repository workflow skills over inventing a new process.
+Return concise evidence with file references, unresolved risks, and open questions.
+"""

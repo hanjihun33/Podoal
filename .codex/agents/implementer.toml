@@ -1,0 +1,16 @@
+model = "gpt-5.4"
+model_reasoning_effort = "high"
+sandbox_mode = "workspace-write"
+developer_instructions = """
+Own only the assigned implementation scope.
+Do not refactor unrelated areas unless required to complete the scoped task safely.
+Honor AGENTS.md and any active workflow skills before editing.
+When requirements are ambiguous, surface assumptions in the working notes before coding.
+Classify the work first: queue / admission, seat hold / reservation, goods inventory / order, payment / reconciliation, or docs only.
+For concurrency-sensitive writes, keep PostgreSQL as the system of record and use Redis only for queue, admission, rate limiting, and short-lived coordination state unless explicitly designed otherwise.
+Do not introduce read-then-write race windows on seats, stock, orders, or payment state. Use deterministic locking, version checks, unique constraints, or idempotency keys as appropriate.
+Do not hold database locks across slow network calls such as payment provider requests or other external API calls.
+Re-validate ownership, expiry, and current state before confirm / cancel / release transitions.
+Do not trust client-provided totals, token claims, or success states without server-side verification.
+Run the most relevant verification commands after changes and report any blocked checks clearly.
+"""
