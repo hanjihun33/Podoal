@@ -12,9 +12,7 @@ Podoal
 │   ├── api
 │   └── web
 ├── packages
-├── docs
-├── infra
-└── scripts
+└── docs
 ```
 
 작업 범위를 설명할 때는 아래 영역명을 기준으로 통일합니다.
@@ -23,8 +21,6 @@ Podoal
 - `web`: `apps/web`
 - `packages`: `packages`
 - `docs`: `docs`
-- `infra`: `infra`
-- `scripts`: `scripts`
 
 ## 2. 브랜치 전략
 
@@ -143,8 +139,6 @@ git push origin feature/<area>-<work>
 - `web`
 - `packages`
 - `docs`
-- `infra`
-- `scripts`
 
 ### 예시
 
@@ -152,7 +146,7 @@ git push origin feature/<area>-<work>
 - `fix(web): 좌석 상태 동기화 오류 수정`
 - `refactor: 리포지토리를 apps 구조로 재정리`
 - `docs(docs): Git 가이드 문서 정리`
-- `chore(scripts): PR 리뷰 스크립트 경로 업데이트`
+- `chore: 공용 설정 정리`
 
 ## 5. PR 체크리스트
 
@@ -160,7 +154,7 @@ PR 본문에는 아래 항목을 포함합니다.
 
 ```markdown
 ## 변경 영역
-- api / web / packages / docs / infra / scripts 중 해당 영역 명시
+- api / web / packages / docs 중 해당 영역 명시
 
 ## 변경 사항
 - 주요 변경 1
