@@ -283,8 +283,8 @@ function TicketingDashboardPage() {
         <p className="eyebrow">LOCAL CONNECTED DEMO</p>
         <h1>프론트와 백엔드를 로컬에서 바로 검증하는 티켓팅 데모</h1>
         <p className="description">
-          현재 화면은 `apps/web`에서 `/api/v1`로 호출하고, Vite 프록시를 통해
-          `apps/api` 로컬 서버와 연결됩니다. 공연 조회, 좌석 조회, 선점, 확정, 취소 흐름을
+          현재 화면은 `apps/podoal-frontend`에서 `/api/v1`로 호출하고, Vite 프록시를 통해
+          `apps/podoal-backend` 로컬 서버와 연결됩니다. 공연 조회, 좌석 조회, 선점, 확정, 취소 흐름을
           한 화면에서 테스트할 수 있습니다.
         </p>
       </section>
@@ -468,8 +468,8 @@ function TicketingDashboardPage() {
           <div className="runbook">
             <h3>로컬 실행 순서</h3>
             <ol>
-              <li>`cd apps/api && ./gradlew bootRun --args='--spring.profiles.active=local'`</li>
-              <li>`cd apps/web && npm run dev`</li>
+              <li>`cd apps/podoal-backend && ./gradlew bootRun --args='--spring.profiles.active=local'`</li>
+              <li>`cd apps/podoal-frontend && npm run dev`</li>
               <li>이 화면에서 공연 선택 후 좌석 선점과 확정을 테스트</li>
             </ol>
           </div>

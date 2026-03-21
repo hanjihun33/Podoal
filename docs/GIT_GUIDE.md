@@ -12,12 +12,10 @@
 
 ## 영역 이름 기준
 
-- `api` -> `apps/api`
-- `web` -> `apps/web`
+- `backend` -> `apps/podoal-backend`
+- `frontend` -> `apps/podoal-frontend`
 - `packages` -> `packages`
 - `docs` -> `docs`
-- `infra` -> `infra`
-- `scripts` -> `scripts`
 
 ## 자주 쓰는 흐름
 
@@ -26,28 +24,28 @@
 ```bash
 git checkout develop
 git pull origin develop
-git checkout -b feature/api-seat-hold-expiration
+git checkout -b feature/backend-seat-hold-expiration
 ```
 
 ### 작업 후 커밋
 
 ```bash
 git add <changed-files>
-git commit -m "feat(api): 좌석 선점 만료 처리 추가"
-git push origin feature/api-seat-hold-expiration
+git commit -m "feat(backend): 좌석 선점 만료 처리 추가"
+git push origin feature/backend-seat-hold-expiration
 ```
 
 ### 웹 앱 검증
 
 ```bash
-cd apps/web
+cd apps/podoal-frontend
 npm run build
 ```
 
 ### API 검증
 
 ```bash
-cd apps/api
+cd apps/podoal-backend
 ./gradlew test
 ```
 
@@ -55,6 +53,6 @@ cd apps/api
 
 1. 기능 1개당 브랜치 1개
 2. 구조 변경과 기능 변경은 커밋을 분리
-3. API 계약 변경 시 `apps/api`, `apps/web`를 함께 검증
+3. API 계약 변경 시 `apps/podoal-backend`, `apps/podoal-frontend`를 함께 검증
 4. PR 본문에 실행한 테스트 명령을 그대로 남기기
 5. 산출물과 비밀 정보는 절대 커밋하지 않기

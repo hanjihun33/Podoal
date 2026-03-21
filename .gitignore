@@ -34,17 +34,17 @@ Thumbs.db
 
 # Node / frontend artifacts
 node_modules/
-apps/web/node_modules/
-apps/web/dist/
+apps/podoal-frontend/node_modules/
+apps/podoal-frontend/dist/
 
 # Gradle build artifacts
 .gradle/
 build/
-apps/api/.gradle/
-apps/api/build/
+apps/podoal-backend/.gradle/
+apps/podoal-backend/build/
 
 # Environment / local-only config
 .env
 .env.*
 !.env.example
-apps/api/src/main/resources/application-local.properties
+apps/podoal-backend/src/main/resources/application-local.properties

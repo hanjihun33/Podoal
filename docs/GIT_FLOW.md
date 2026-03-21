@@ -9,16 +9,16 @@
 ```text
 Podoal
 ├── apps
-│   ├── api
-│   └── web
+│   ├── podoal-backend
+│   └── podoal-frontend
 ├── packages
 └── docs
 ```
 
 작업 범위를 설명할 때는 아래 영역명을 기준으로 통일합니다.
 
-- `api`: `apps/api`
-- `web`: `apps/web`
+- `backend`: `apps/podoal-backend`
+- `frontend`: `apps/podoal-frontend`
 - `packages`: `packages`
 - `docs`: `docs`
 
@@ -52,11 +52,11 @@ hotfix/*        : 긴급 수정 브랜치
 
 브랜치명은 `feature/<area>-<work>` 형식을 기본으로 합니다.
 
-- `feature/web-seat-selection`
-- `feature/api-hold-expiration`
+- `feature/frontend-seat-selection`
+- `feature/backend-hold-expiration`
 - `feature/packages-shared-types`
 - `feature/docs-git-guide-update`
-- `hotfix/api-seat-lock-race`
+- `hotfix/backend-seat-lock-race`
 
 ## 3. 기본 개발 플로우
 
@@ -72,28 +72,28 @@ git checkout -b feature/<area>-<work>
 
 작업 범위에 맞는 검증만 수행하지 말고, 계약 변경이 있으면 양쪽 앱을 함께 확인합니다.
 
-- `apps/api` 변경
+- `apps/podoal-backend` 변경
 
 ```bash
-cd apps/api
+cd apps/podoal-backend
 ./gradlew test
 ```
 
-- `apps/web` 변경
+- `apps/podoal-frontend` 변경
 
 ```bash
-cd apps/web
+cd apps/podoal-frontend
 npm run build
 ```
 
 - API 계약, 프록시 경로, 응답 DTO 변경
-  - `apps/api`, `apps/web` 둘 다 확인
+  - `apps/podoal-backend`, `apps/podoal-frontend` 둘 다 확인
 
 ### 3.3 커밋 및 푸시
 
 ```bash
 git add <changed-files>
-git commit -m "feat(api): 좌석 선점 만료 처리 추가"
+git commit -m "feat(backend): 좌석 선점 만료 처리 추가"
 git push origin feature/<area>-<work>
 ```
 
@@ -120,7 +120,7 @@ git push origin feature/<area>-<work>
 <type>(<area>): <subject>
 ```
 
-`area`는 선택이지만, Podoal처럼 `apps/api`, `apps/web`, `packages`가 분리된 구조에서는 붙이는 것을 권장합니다.
+`area`는 선택이지만, Podoal처럼 `apps/podoal-backend`, `apps/podoal-frontend`, `packages`가 분리된 구조에서는 붙이는 것을 권장합니다.
 
 ### type 목록
 
@@ -135,15 +135,15 @@ git push origin feature/<area>-<work>
 
 ### area 예시
 
-- `api`
-- `web`
+- `backend`
+- `frontend`
 - `packages`
 - `docs`
 
 ### 예시
 
-- `feat(api): 좌석 선점 만료 스케줄러 추가`
-- `fix(web): 좌석 상태 동기화 오류 수정`
+- `feat(backend): 좌석 선점 만료 스케줄러 추가`
+- `fix(frontend): 좌석 상태 동기화 오류 수정`
 - `refactor: 리포지토리를 apps 구조로 재정리`
 - `docs(docs): Git 가이드 문서 정리`
 - `chore: 공용 설정 정리`
@@ -154,15 +154,15 @@ PR 본문에는 아래 항목을 포함합니다.
 
 ```markdown
 ## 변경 영역
-- api / web / packages / docs 중 해당 영역 명시
+- backend / frontend / packages / docs 중 해당 영역 명시
 
 ## 변경 사항
 - 주요 변경 1
 - 주요 변경 2
 
 ## 테스트
-- [ ] `cd apps/api && ./gradlew test`
-- [ ] `cd apps/web && npm run build`
+- [ ] `cd apps/podoal-backend && ./gradlew test`
+- [ ] `cd apps/podoal-frontend && npm run build`
 - [ ] 계약 변경 시 양쪽 앱 동작 확인
 
 ## 문서 영향
@@ -175,8 +175,8 @@ PR 본문에는 아래 항목을 포함합니다.
 ## 6. 충돌 해결 규칙
 
 - 충돌 해결 후 반드시 관련 검증 재실행
-- `apps/api` 충돌이면 API 테스트 재실행
-- `apps/web` 충돌이면 웹 빌드 재실행
+- `apps/podoal-backend` 충돌이면 API 테스트 재실행
+- `apps/podoal-frontend` 충돌이면 웹 빌드 재실행
 - 계약 관련 충돌이면 양쪽 모두 재검증
 - 임시 코드, 디버그 로그, 주석성 메모 제거 후 push
 
@@ -184,9 +184,9 @@ PR 본문에는 아래 항목을 포함합니다.
 
 - `main` 직접 push
 - 생성 산출물 커밋
-  - `apps/web/node_modules`
-  - `apps/web/dist`
-  - `apps/api/build`
-  - `apps/api/.gradle`
+  - `apps/podoal-frontend/node_modules`
+  - `apps/podoal-frontend/dist`
+  - `apps/podoal-backend/build`
+  - `apps/podoal-backend/.gradle`
 - 비밀키, 토큰, 로컬 환경 파일 커밋
 - 서로 다른 의도의 대형 변경을 한 커밋에 혼합

@@ -1,6 +1,6 @@
-# Podoal Web
+# Podoal Frontend
 
-`apps/web`는 React 19, TypeScript, Vite 기반 웹 앱입니다. 로컬 개발에서는 `/api` 요청을 `apps/api`의 `http://localhost:8080`으로 프록시합니다.
+`apps/podoal-frontend`는 React 19, TypeScript, Vite 기반 웹 앱입니다. 로컬 개발에서는 `/api` 요청을 `apps/podoal-backend`의 `http://localhost:8080`으로 프록시합니다.
 
 ## 디렉토리 구조
 
