@@ -1,8 +1,8 @@
-# High Traffic Ticketing Backend Architecture
+# High Traffic Ticketing Architecture
 
 ## 1. 문서 목적
 
-이 문서는 Podoal을 실시간 티켓팅 백엔드 관점에서 어떻게 설계하고, 어떤 지표로 검증할지 정리한 목표 아키텍처 문서다.
+이 문서는 Podoal을 실시간 티켓팅 시스템 관점에서 어떻게 설계하고, 어떤 지표로 검증할지 정리한 목표 아키텍처 문서다.
 
 핵심은 UI 실시간성 자체가 아니라 다음을 보장하는 것이다.
 
