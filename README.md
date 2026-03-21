@@ -20,8 +20,6 @@ Podoal
 ├── docs
 │   ├── api                     # OpenAPI, 계약 문서
 │   └── architecture            # 시스템/도메인 설계 문서
-├── infra                       # 인프라 관련 설정/문서 공간
-└── scripts                     # 자동화 스크립트
 ```
 
 ## 요구 사항
